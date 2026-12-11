@@ -1,3 +1,5 @@
+package estructuras;
+
 public class ArregloDinamico <Tipo> {
 
     private Tipo[] datos;
@@ -5,9 +7,7 @@ public class ArregloDinamico <Tipo> {
     private int capacidad;
 
     public ArregloDinamico(){
-        this.capacidad = 1;
-        this.size = 0;
-        this.datos = (Tipo[]) new Object[capacidad];
+        this(1);
     }
 
     public ArregloDinamico(int capacidad) {
