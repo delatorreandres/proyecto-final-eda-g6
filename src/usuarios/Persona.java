@@ -1,5 +1,6 @@
 package usuarios;
 
+import java.lang.reflect.InaccessibleObjectException;
 import java.time.LocalDate;
 import java.time.Period;
 
@@ -22,9 +23,10 @@ public abstract class Persona {
         validarNombres(nombres);
         validarApellidos(apellidos);
         validarFechaNac(fechaNac);
-        validarEmail(apellidos);
-        validarTelefono(apellidos);
+        validarEmail(email);
+        validarTelefono(telefono);
 
+        this.id = 0;
         this.ci = ci;
         this.nombres = nombres;
         this.apellidos = apellidos;
@@ -61,6 +63,8 @@ public abstract class Persona {
     }
 
     public void setId(int id) {
+        if (this.id != 0) throw new IllegalArgumentException("Id no se puede editar");
+        if (id <= 0) throw new IllegalArgumentException("Id invalido");
         this.id = id;
     }
 

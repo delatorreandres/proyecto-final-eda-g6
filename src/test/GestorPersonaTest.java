@@ -1,6 +1,7 @@
 package test;
 
 import gestion.GestorPersona;
+import gestion.enums.Dependencia;
 import org.junit.jupiter.api.Test;
 import usuarios.Estudiante;
 import usuarios.Persona;
@@ -16,13 +17,13 @@ class GestorPersonaTest {
     private Estudiante crearEstudianteValido(String ci) {
         return new Estudiante(ci, "Ana", "Pérez", LocalDate.of(2000,1,1),
                 "ana@uni.edu", "1234567", true,
-                "Sistemas", 5);
+                "Sistemas", 5, false, false);
     }
 
     private Personal crearPersonalValido(String ci) {
         return new Personal(ci, "Juan", "Gómez", LocalDate.of(2000,1,1),
                 "juan@uni.edu", "1234567", true,
-                "Biblioteca", "Bibliotecario","10-18");
+                Dependencia.BIBLIOTECA, "Bibliotecario","10-18");
     }
 
     private boolean contieneActivoPersonas(Persona[] activos, Persona p){

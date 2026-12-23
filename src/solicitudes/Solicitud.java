@@ -6,15 +6,16 @@ import java.time.LocalDate;
 
 public class Solicitud {
 
-    int idSolicitud;
-    final int idEstudianteSolicita;
-    final LocalDate fechaSolicitud;
-    final Servicio servicio;
-    Ventanilla ventanilla;
-    Integer idPersonalAtiende;
-    LocalDate fechaAtencion;
-    EstadoSolicitud estado;
-    String descripcion;
+    private int idSolicitud;
+    private final int idEstudianteSolicita;
+    private final LocalDate fechaSolicitud;
+    private final Servicio servicio;
+    private int prioridad = 0;
+    private Ventanilla ventanilla;
+    private Integer idPersonalAtiende;
+    private LocalDate fechaAtencion;
+    private EstadoSolicitud estado;
+    private String descripcion;
 
     public Solicitud(int idEstudianteSolicita, LocalDate fechaSolicitud,
                      Servicio servicio, String descripcion) {
@@ -24,6 +25,7 @@ public class Solicitud {
         this.idEstudianteSolicita = idEstudianteSolicita;
         this.fechaSolicitud = fechaSolicitud;
         this.servicio = servicio;
+        this.prioridad = servicio.getPrioridad();
         this.ventanilla = null;
         this.idPersonalAtiende = null;
         this.fechaAtencion = null;
@@ -59,6 +61,18 @@ public class Solicitud {
 
     public LocalDate getFechaSolicitud() {
         return fechaSolicitud;
+    }
+
+    public Servicio getServicio() {
+        return servicio;
+    }
+
+    public int getPrioridad() {
+        return prioridad;
+    }
+
+    public void setPrioridad(int prioridad) {
+        this.prioridad = prioridad;
     }
 
     public Ventanilla getVentanilla() {

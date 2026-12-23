@@ -5,8 +5,8 @@ public class ListaEnlazadaCircular<T> {
     private NodoSimple<T> actual;
     private int size;
 
-    public ListaEnlazadaCircular(NodoSimple<T> inicio) {
-        this.actual = inicio;
+    public ListaEnlazadaCircular(T inicio) {
+        this.actual = new NodoSimple<>(inicio);
         this.actual.setNext(this.actual);
         size = 1;
     }

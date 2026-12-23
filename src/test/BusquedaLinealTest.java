@@ -14,7 +14,7 @@ class BusquedaLinealTest {
     private Estudiante crearEstudianteValido(String ci) {
         return new Estudiante(ci, "Ana", "Pérez", LocalDate.of(2000,1,1),
                 "ana@uni.edu", "1234567", true,
-                "Sistemas", 5);
+                "Sistemas", 5, false, false);
     }
 
 

@@ -3,6 +3,7 @@ package gestion;
 import estructuras.ArregloDinamico;
 import estructuras.TablaHash;
 import usuarios.Persona;
+import usuarios.SesionUsuario;
 import usuarios.TipoUsuario;
 import usuarios.Usuario;
 
@@ -10,6 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import java.util.Arrays;
 
 public class GestorUsuario {
 
@@ -73,10 +75,13 @@ public class GestorUsuario {
         u.nuevoPassword(salt,passwordHash);
     }
 
+    //TODO eliminar hash
+    /*
     public void cambiarNombreUsuario (String usuario, String nuevoUsuario){
         if (usuario == null || usuario.isBlank()) throw new IllegalArgumentException("El usuario no puede estar vacío");
         if (nuevoUsuario == null || nuevoUsuario.isBlank()) throw new IllegalArgumentException("El usuario no puede estar vacío");
         Usuario viejo = hashUsuario.buscar(usuario);
+        if (viejo == null) throw new IllegalArgumentException("Usuario inexistente");
         if (hashUsuario.buscar(nuevoUsuario) != null) throw new IllegalArgumentException("Usuario existente");
 
         viejo.setActivo(false);
@@ -85,5 +90,39 @@ public class GestorUsuario {
 
         hashUsuario.insertar(nuevoUsuario,nuevo);
         arregloUsuarios.insertar(nuevo);
+    }*/
+
+    public void desactivarUsuario (String usuario) {
+        if (usuario == null)  throw new IllegalArgumentException("No se proporciona el usuario");
+        Usuario u = hashUsuario.buscar(usuario);
+        if (u == null) throw new IllegalArgumentException("Usuario inexistente");
+        if (u.isActivo()) u.setActivo(false);
+    }
+
+    public void activarUsuario (String usuario) {
+        if (usuario == null)  throw new IllegalArgumentException("No se proporciona el usuario");
+        Usuario u = hashUsuario.buscar(usuario);
+        if (u == null) throw new IllegalArgumentException("Usuario inexistente");
+        if (!u.isActivo()) u.setActivo(true);
+    }
+
+    public boolean existeUsuario (String usuario){
+        return hashUsuario.buscar(usuario) != null;
+    }
+
+    public SesionUsuario loginUsuario (String usuario, String password) {
+        if (usuario == null) throw new IllegalArgumentException("Usuario o contraseña incorrectos");
+        if (!existeUsuario(usuario)) throw new IllegalArgumentException("Usuario o contraseña incorrectos");
+        Usuario u = hashUsuario.buscar(usuario);
+        if (!u.isActivo())  throw new IllegalArgumentException("Usuario o contraseña incorrectos");
+
+        byte[] intento;
+        try {
+            intento = sha256(u.getSalt(),password);
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("Error inesperado");
+        }
+        if (!Arrays.equals(u.getPasswordHash(), intento)) throw new IllegalArgumentException("Usuario o contraseña incorrectos");
+        return new SesionUsuario(usuario, u.getRol(), u.getIdPersona());
     }
 }

@@ -1,27 +1,41 @@
 package solicitudes;
 
+import estructuras.enlazadas.colas.ColaPrioridad;
 import gestion.enums.Dependencia;
 
 public class Ventanilla {
 
-    int id;
-    Servicio servicio;
-    Solicitud[] cola;
+    private int id;
+    private Servicio servicio;
+    private ColaPrioridad<Solicitud> colaPrioridad;
 
     public Ventanilla(Servicio servicio) {
         this.servicio = servicio;
+        colaPrioridad = new ColaPrioridad<>();
     }
 
     public Dependencia getDependencia() {
         return servicio.getDependencia();
     }
 
-    public Solicitud[] getCola() {
-        return cola;
+    public void enqueue(Solicitud s){
+        colaPrioridad.encolar(s,s.getPrioridad());
     }
 
-    public void setCola(Solicitud[] cola) {
-        this.cola = cola;
+    public Solicitud dequeue (){
+        return colaPrioridad.desencolar();
+    }
+
+    public Solicitud peek (){
+        return colaPrioridad.verSiguiente();
+    }
+
+    public Solicitud eliminar (Solicitud s){
+        return colaPrioridad.eliminar(s);
+    }
+
+    public int getPos (Solicitud s){
+        return colaPrioridad.posicion(s);
     }
 
     public int getId() {

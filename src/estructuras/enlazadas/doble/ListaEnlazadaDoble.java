@@ -1,5 +1,6 @@
 package estructuras.enlazadas.doble;
 
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.function.Predicate;
 
@@ -54,9 +55,9 @@ public class ListaEnlazadaDoble <Tipo> {
         return null;
     }
 
-    public Tipo[] buscarMulti (Predicate<Tipo> filtro){
+    public Tipo[] buscarMulti (Predicate<Tipo> filtro, Tipo[] base){
         Objects.requireNonNull(filtro);
-        if (inicio == null) return null;
+        if (inicio == null) return Arrays.copyOf(base, 0);
 
         int count = 0;
         NodoDoble<Tipo> nodoI = inicio;
@@ -66,9 +67,10 @@ public class ListaEnlazadaDoble <Tipo> {
             nodoI = nodoI.getNext();
         } while (nodoI != null);
 
-        if (count == 0) return null;
+        Tipo[] retorno = Arrays.copyOf(base, count);
 
-        Tipo[] retorno = (Tipo[]) new Object[count];
+        if (count == 0) return retorno;
+
         nodoI = inicio;
         int i = 0;
         do {

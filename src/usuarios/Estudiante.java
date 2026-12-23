@@ -7,15 +7,26 @@ public class Estudiante extends Persona {
 
     private String carrera;
     private int semestre;
+    private int prioridadBase;
 
     public Estudiante(String ci, String nombres, String apellidos, LocalDate fechaNac,
                       String email, String telefono, boolean activo,
-                      String carrera, int semestre) {
+                      String carrera, int semestre, boolean discapacidad, boolean beca) {
         super(ci, nombres, apellidos, fechaNac, email, telefono, activo, TipoUsuario.ESTUDIANTE);
         validarCarrera(carrera);
         validarSemestre(semestre);
         this.carrera = carrera;
         this.semestre = semestre;
+        setPrioridad(discapacidad, beca);
+    }
+
+    public int getPrioridadBase() {
+        return prioridadBase;
+    }
+
+    private void setPrioridad(boolean discapacidad, boolean beca) {
+        if (discapacidad) this.prioridadBase += 10;
+        if (beca) this.prioridadBase += 5;
     }
 
     private void validarCarrera(String carrera){
